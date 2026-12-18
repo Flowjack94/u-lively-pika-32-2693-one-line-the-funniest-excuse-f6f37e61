@@ -14,9 +14,12 @@ ENTRY = (
 
 
 def main() -> None:
+    # Guard the format the judge expects: exactly this line, within
+    # the 160-character cap, with no embedded newline sneaking in.
     assert len(ENTRY) == 126, len(ENTRY)
     assert len(ENTRY) <= 160
     assert "\n" not in ENTRY
+    assert ENTRY.endswith("bouncer.")
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
