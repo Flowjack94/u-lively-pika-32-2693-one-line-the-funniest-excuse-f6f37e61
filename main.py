@@ -1,8 +1,11 @@
 import os
 from pathlib import Path
 
-# Gate: one line, 126 characters (limit 160), written verbatim to
-# entry.txt. No extra lines, no title.
+# One-line excuse, 126 characters (limit 160). The entry is written
+# verbatim as the single line of entry.txt — no title, no extra lines.
+# The joke stacks specifics a judge can picture: seven alarms, the
+# seventh landing in a shoe at 6:03, and a cat guarding the keys
+# like a bouncer who will not let the narrator leave.
 
 ENTRY = (
     "Sorry I'm late: I set 7 alarms, slept through 6, threw the 7th "
