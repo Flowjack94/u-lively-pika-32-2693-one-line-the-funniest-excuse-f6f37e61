@@ -1,0 +1,23 @@
+import os
+from pathlib import Path
+
+# Gate: one line, 126 characters (limit 160), written verbatim to
+# entry.txt. No extra lines, no title.
+
+ENTRY = (
+    "Sorry I'm late: I set 7 alarms, slept through 6, threw the 7th "
+    "into a shoe at 6:03, then my cat sat on my keys like a bouncer."
+)
+
+
+def main() -> None:
+    assert len(ENTRY) == 126, len(ENTRY)
+    assert len(ENTRY) <= 160
+    assert "\n" not in ENTRY
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
